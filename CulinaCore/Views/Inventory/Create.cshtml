@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Add ingredient";
+}
+
+<div class="page-head">
+    <div>
+        <div class="eyebrow">INVENTORY SETUP</div>
+        <h1>Add ingredient</h1>
+        <p class="muted">
+            Add an ingredient and optionally record its starting stock.
+        </p>
+    </div>
+
+    <a class="button secondary" asp-action="Index">← Inventory</a>
+</div>
+
+<section class="panel form-panel">
+    <form asp-action="Create" method="post">
+        <label for="name">Ingredient name</label>
+        <input id="name" name="name" maxlength="100" required />
+
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+            <option value="Meat & poultry">Meat & poultry</option>
+            <option value="Grains & pulses">Grains & pulses</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Produce">Produce</option>
+            <option value="Pantry & spices">Pantry & spices</option>
+            <option value="Packaging">Packaging</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="unit">Stock unit</label>
+        <select id="unit" name="unit" required>
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+            <option value="L">L</option>
+            <option value="ml">ml</option>
+            <option value="each">each</option>
+        </select>
+
+        <div class="form-row">
+            <div>
+                <label for="parLevel">Par level</label>
+                <input id="parLevel"
+                       name="parLevel"
+                       type="number"
+                       min="0"
+                       step="0.001"
+                       value="0"
+                       required />
+            </div>
+
+            <div>
+                <label for="unitCost">Cost per stock unit (PKR)</label>
+                <input id="unitCost"
+                       name="unitCost"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       value="0"
+                       required />
+            </div>
+        </div>
+
+        <label for="supplier">Preferred supplier</label>
+        <input id="supplier"
+               name="supplier"
+               maxlength="100"
+               placeholder="Optional" />
+
+        <div class="form-row">
+            <div>
+                <label for="initialQuantity">Starting quantity</label>
+                <input id="initialQuantity"
+                       name="initialQuantity"
+                       type="number"
+                       min="0"
+                       step="0.001"
+                       value="0"
+                       required />
+            </div>
+
+            <div>
+                <label for="expiryDate">Starting stock expiry date</label>
+                <input id="expiryDate"
+                       name="expiryDate"
+                       type="date" />
+            </div>
+        </div>
+
+        <p class="hint">
+            If you enter starting stock, also enter its expiry date.
+            The ingredient SKU is generated automatically.
+        </p>
+
+        <button class="button primary">Save ingredient</button>
+    </form>
+</section>

@@ -1,0 +1,2 @@
+document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>{const box=document.querySelector('#question');if(box){box.value=button.dataset.question;box.focus();}}));
+document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',()=>{const button=form.querySelector('button[type="submit"],button:not([type])');if(button&&!button.dataset.keepLabel){button.dataset.keepLabel=button.innerText;button.disabled=true;button.innerText='Working…';}}));

@@ -1,0 +1,4 @@
+@model List<StockMovement>
+@{ViewData["Title"]="Stock movements";}
+<div class="page-head"><div><div class="eyebrow">AUDITABLE STOCK HISTORY</div><h1>Movement history</h1><p class="muted">The latest 200 receipts, usage, waste, and adjustments.</p></div><a class="button secondary" asp-action="Index">← Inventory</a></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>DATE</th><th>INGREDIENT</th><th>TYPE</th><th>NOTE</th><th>USER</th><th class="right">CHANGE</th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.CreatedAt.ToString("dd MMM yyyy, HH:mm")</td><td>@x.Ingredient.Name</td><td><span class="badge">@x.Type</span></td><td>@x.Note</td><td>@x.UserEmail</td><td class="right @(x.QuantityChange<0?"negative":"positive")">@(x.QuantityChange>0?"+":"")@x.QuantityChange.ToString("0.###") @x.Ingredient.Unit</td></tr>}</tbody></table></div></section>

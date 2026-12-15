@@ -1,0 +1,7 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/TestResults/
+work/dotnet/
+work/dotnet-install.ps1

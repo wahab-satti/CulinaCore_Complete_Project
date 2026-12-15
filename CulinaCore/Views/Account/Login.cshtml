@@ -1,0 +1,6 @@
+@{ ViewData["Title"]="Sign in"; }
+<div class="login-card"><a class="brand login-brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">C</span><span>CulinaCore<small>RESTAURANT INTELLIGENCE</small></span></a><div class="eyebrow">OPERATIONS PLATFORM</div><h1>Welcome back</h1><p class="muted">Sign in to manage your restaurant workspace.</p>
+@if(ViewBag.Error!=null){<div class="alert error">@ViewBag.Error</div>}
+<form method="post"><input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl"/>@Html.AntiForgeryToken()<label>Email address</label><input name="email" type="email" value="admin@culinacore.local" required autocomplete="username"/><label>Password</label><input name="password" type="password" value="CulinaDemo!2026" required autocomplete="current-password"/><button class="button primary full">Sign in <span>→</span></button></form>
+<div class="demo-note"><strong>Demo access</strong><br/>Use the prefilled administrator account or see README for all role accounts.</div></div>
+

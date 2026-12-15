@@ -1,0 +1,115 @@
+@model List<Ingredient>
+@{
+    ViewData["Title"] = "Inventory";
+}
+
+<div class="page-head">
+    <div>
+        <div class="eyebrow">STOCK CONTROL</div>
+        <h1>Inventory</h1>
+        <p class="muted">Track on-hand quantities, batches, and expiry risk.</p>
+    </div>
+
+    <div class="actions">
+        @if (User.IsInRole("Administrator") ||
+             User.IsInRole("Inventory Manager") ||
+             User.IsInRole("Restaurant Manager"))
+        {
+            <a class="button primary" asp-action="Create">＋ Add ingredient</a>
+            <a class="button secondary" asp-action="Waste">＋ Record waste</a>
+            <a class="button secondary" asp-action="Adjust">＋ Adjust stock</a>
+        }
+
+        <a class="button secondary" asp-action="Movements">Movement history</a>
+    </div>
+</div>
+
+<div class="toolbar">
+    <form method="get" class="search-form">
+        <input name="q"
+               value="@ViewBag.Query"
+               placeholder="Search ingredient or SKU…" />
+
+        <select name="status">
+            <option value="">All ingredients</option>
+            <option value="low"
+                    selected="@(ViewBag.Status == "low")">
+                Low stock
+            </option>
+            <option value="expiry"
+                    selected="@(ViewBag.Status == "expiry")">
+                Near expiry
+            </option>
+        </select>
+
+        <button class="button secondary">Filter</button>
+    </form>
+
+    <span class="muted small">@Model.Count ingredients</span>
+</div>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>INGREDIENT</th>
+                    <th>SKU</th>
+                    <th>CATEGORY</th>
+                    <th>ON HAND</th>
+                    <th>PAR LEVEL</th>
+                    <th>EXPIRY</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ingredient in Model)
+                {
+                    var nearestBatch = ingredient.Batches
+                        .Where(batch => batch.Quantity > 0)
+                        .OrderBy(batch => batch.ExpiryDate)
+                        .FirstOrDefault();
+
+                    var isLow = ingredient.OnHand < ingredient.ParLevel;
+
+                    var isNearExpiry = nearestBatch != null &&
+                        nearestBatch.ExpiryDate <= DateTime.Today.AddDays(5);
+
+                    <tr>
+                        <td>
+                            <strong>@ingredient.Name</strong>
+                            <small class="block muted">@ingredient.Supplier</small>
+                        </td>
+                        <td class="mono">@ingredient.Sku</td>
+                        <td>@ingredient.Category</td>
+                        <td>
+                            <strong>@ingredient.OnHand.ToString("0.###")</strong>
+                            <small>@ingredient.Unit</small>
+                        </td>
+                        <td>
+                            @ingredient.ParLevel.ToString("0.###")
+                            <small>@ingredient.Unit</small>
+                        </td>
+                        <td>
+                            @(nearestBatch?.ExpiryDate.ToString("dd MMM yyyy") ?? "—")
+                        </td>
+                        <td>
+                            @if (isLow)
+                            {
+                                <span class="status danger">Low stock</span>
+                            }
+                            else if (isNearExpiry)
+                            {
+                                <span class="status warning">Near expiry</span>
+                            }
+                            else
+                            {
+                                <span class="status good">Healthy</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

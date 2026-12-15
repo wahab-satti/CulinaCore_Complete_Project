@@ -1,0 +1,4 @@
+@{ViewData["Title"]="New purchase order";}
+<div class="page-head"><div><div class="eyebrow">PROCUREMENT</div><h1>New purchase order</h1><p class="muted">Managers approve orders before delivery can be received.</p></div><a class="button secondary" asp-action="Index">← Purchasing</a></div>
+<section class="panel form-panel"><form method="post">@Html.AntiForgeryToken()<label>Ingredient</label><select name="ingredientId">@foreach(Ingredient x in ViewBag.Ingredients){<option value="@x.Id">@x.Name — @x.Supplier (par @x.ParLevel @x.Unit)</option>}</select><label>Order quantity</label><input type="number" name="quantity" min="0.001" step="0.001" required/><label>Unit cost (PKR)</label><input type="number" name="unitCost" min="0" step="0.01" required/><label>Expected expiry date</label><input type="date" name="expiryDate" value="@DateTime.Today.AddDays(14).ToString("yyyy-MM-dd")" required/><button class="button primary">Create purchase order</button></form></section>
+
